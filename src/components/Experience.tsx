@@ -1,139 +1,14 @@
 import React, { useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Briefcase } from 'lucide-react';
 import Modal from './Modal';
 import { useTranslation } from 'react-i18next';
-
-interface TimelineItem {
-  id: number;
-  type: 'work' | 'education' | 'project';
-  badge?: string;
-  title: string;
-  organization: string;
-  date: string;
-  description: string[];
-  icon: JSX.Element;
-  illustration?: string;
-  skills?: string[];
-  links?: { label: string; href: string; external?: boolean; type?: 'github' | 'pdf' | 'website' | 'external' | 'image' | 'doc' }[];
-}
-
-const timelineItems: TimelineItem[] = [
-  {
-    id: 1,
-    type: 'work',
-    title: "Développement d'un outil de Data Catalog et Data Lineage",
-    organization: "ORANGE SONATEL – Pôle Data",
-    date: "Mai 2025 — Sept. 2025",
-    description: [
-      "Description des missions:",
-      "Conception et développement de deux solutions visant à optimiser la gestion des métadonnées et la traçabilité des données.",
-      "",
-      "Outil de Data Catalog:",
-      "- Remplacement d'un suivi Excel par une application web permettant de centraliser et automatiser la documentation des tables refined",
-      "- Détection automatique des nouvelles tables via logs/métadonnées HDFS",
-      "- Récupération des métadonnées depuis Cloudera, Elasticsearch et Grafana",
-      "- Génération de descriptions sémantiques (LLM) à partir des noms de tables et colonnes",
-      "",
-      "Outil de Data Lineage:",
-      "- Visualisation des dépendances entre tables (trusted, refined, reposting)",
-      "- Identification des impacts en cas de modification des sources",
-      "- Graphe interactif facilitant la gouvernance des données",
-      "",
-      "Technologies et outils:",
-      "- Big Data: Cloudera (Hadoop, HDFS, NiFi, Oozie), Apache Spark (Scala / Python)",
-      "- Bases: Elasticsearch, HDFS, bases relationnelles",
-      "- Observabilité: Grafana",
-      "- Langages: Python, Scala, SQL",
-      "- Frontend/Backend: React.js, REST APIs",
-      "- IA / LLM: génération automatique de descriptions",
-      "- Visualisation: Neo4j",
-    ],
-    icon: <Briefcase className="w-5 h-5" />,
-    illustration: "Images/logo_sonatel.jpg",
-    skills: ['Cloudera', 'Hadoop', 'HDFS', 'NiFi', 'Oozie', 'Spark', 'Scala', 'Python', 'SQL', 'Elasticsearch', 'Grafana', 'React', 'REST', 'LLM', 'Neo4j'],
-    links: [{ label: 'Voir le logo', href: 'Images/logo_sonatel.jpg', type: 'image' }]
-  },
-  {
-    id: 2,
-    type: 'work',
-    title: "Stage Assistant Chargé Méthodes - Pilotage Zone NE",
-    organization: "DALKIA EN",
-    date: "Avr. 2024 — Oct. 2024",
-    description: [
-      "Missions:",
-      "- Participation au développement de la GMAO",
-      "- Conception de rapports analytiques sur Looker Studio",
-      "- Optimisation des scripts d'import de données",
-      "- Automatisation de tâches via macros pour l'équipe pilotage",
-      "- Mise en place d'indicateurs de performance (KPI) des prestataires",
-      "Résultats:",
-      "- Amélioration de la fiabilité du reporting",
-      "- Réduction du temps de préparation des rapports",
-    ],
-    icon: <Briefcase className="w-5 h-5" />,
-    illustration: "Images/dalkia.jpg",
-    skills: ['GMAO', 'Looker Studio', 'Automatisation', 'Macros', 'KPI', 'Data Visualization', 'Reporting'],
-    links: [{ label: "Voir l'illustration", href: 'Images/dalkia.jpg', type: 'image' }]
-  },
-  {
-    id: 3,
-    type: 'work',
-    title: "Stagiaire Agent de Production",
-    organization: "La POSTE - PIC de Rouen Madrillet",
-    date: "Juin 2023 — Juil. 2023",
-    description: [
-      "Missions:",
-      "- Triage automatisé du courrier",
-      "- Manutention et organisation des flux",
-      "- Support aux opérations logistiques",
-    ],
-    icon: <Briefcase className="w-5 h-5" />,
-    illustration: "Images/poste.jpg",
-    skills: ['Tri automatisé', 'Manutention', 'Organisation', 'Logistique', 'Rigueur'],
-    links: [{ label: "Voir l'illustration", href: 'Images/poste.jpg', type: 'image' }]
-  },
-  {
-    id: 4,
-    type: 'work',
-    title: "Stagiaire à la Direction des Opérateurs et des Opérations Internationales (DOI)",
-    organization: "Orange Sénégal",
-    date: "Juil. 2022 — Août 2022",
-    description: [
-      "Missions:",
-      "- Appui à la gestion des opérations internationales",
-      "- Suivi des indicateurs de performance",
-      "- Contribution à l'élaboration de rapports",
-    ],
-    icon: <Briefcase className="w-5 h-5" />,
-    illustration: "Images/logo_sonatel.jpg",
-    skills: ['Opérations internationales', 'KPI', 'Reporting', 'Communication', 'Organisation'],
-    links: [{ label: 'Voir le logo', href: 'Images/logo_sonatel.jpg', type: 'image' }]
-  },
-  {
-    id: 5,
-    type: 'work',
-    title: "Stagiaire à la Direction des Systèmes d'Information (DSI)",
-    organization: "Orange Sénégal",
-    date: "Juil. 2021 — Août 2021",
-    description: [
-      "Missions:",
-      "- Configuration de postes de travail",
-      "- Activation et gestion de BitLocker",
-      "- Maintenance et dépannage des machines",
-      "- Support bureautique aux utilisateurs",
-    ],
-    icon: <Briefcase className="w-5 h-5" />,
-    illustration: "Images/logo_sonatel.jpg",
-    skills: ['Support IT', 'Configuration postes', 'BitLocker', 'Maintenance', 'Dépannage'],
-    links: [{ label: 'Voir le logo', href: 'Images/logo_sonatel.jpg', type: 'image' }]
-  },
-];
+import { experiences, type Lang } from '../data/profile';
 
 export default function Experience() {
   const [selectedItem, setSelectedItem] = useState<number | null>(null);
   const [isModalOpen, setModalOpen] = useState(false);
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const lang: Lang = i18n.language === 'en' ? 'en' : 'fr';
 
   const handleItemClick = useCallback((id: number) => {
     setSelectedItem(id);
@@ -186,7 +61,7 @@ export default function Experience() {
     return <div style={{ display: 'flex', flexDirection: 'column', gap: '0.1rem' }}>{elements}</div>;
   };
 
-  const selected = selectedItem !== null ? timelineItems.find(item => item.id === selectedItem) : undefined;
+  const selected = selectedItem !== null ? experiences.find(item => item.id === selectedItem) : undefined;
 
   return (
     <section
@@ -207,7 +82,7 @@ export default function Experience() {
       {/* Timeline list */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
         <AnimatePresence mode="wait">
-          {timelineItems.map((item, index) => (
+          {experiences.map((item, index) => (
             <motion.div
               key={item.id}
               initial={{ opacity: 0, y: 12 }}
@@ -216,12 +91,24 @@ export default function Experience() {
               transition={{ duration: 0.25, delay: index * 0.05 }}
             >
               <div
+                role="button"
+                tabIndex={0}
                 onClick={() => handleItemClick(item.id)}
+                onKeyDown={e => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleItemClick(item.id);
+                  }
+                }}
+                aria-haspopup="dialog"
                 className="flex flex-col md:grid md:items-start"
                 style={{
                   gridTemplateColumns: '8rem 1fr auto',
                   gap: '0 1.5rem',
                   padding: '1.5rem 0',
+                  width: '100%',
+                  textAlign: 'left',
+                  background: 'transparent',
                   borderBottom: '1px solid var(--color-border)',
                   cursor: 'pointer',
                   transition: 'background 0.15s'
@@ -233,7 +120,7 @@ export default function Experience() {
                 <div className="flex items-center gap-2 md:hidden" style={{ marginBottom: '0.35rem' }}>
                   <span style={{
                     fontFamily: 'var(--font-mono)',
-                    fontSize: '0.6rem',
+                    fontSize: '0.75rem',
                     color: item.type === 'work' ? 'var(--color-accent-gold)' : 'var(--color-text-muted)',
                     border: `1px solid ${item.type === 'work' ? 'var(--color-accent-gold)' : 'var(--color-border)'}`,
                     borderRadius: '2px',
@@ -241,32 +128,32 @@ export default function Experience() {
                     letterSpacing: '0.06em',
                     whiteSpace: 'nowrap'
                   }}>
-                    {item.badge ?? (item.type === 'work' ? 'STAGE' : item.type === 'project' ? 'PROJET' : 'CERTIF')}
+                    {item.type === 'work' ? t('experience.badge_work') : item.type === 'project' ? t('experience.badge_project') : t('experience.badge_education')}
                   </span>
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.65rem', color: 'var(--color-text-muted)', letterSpacing: '0.03em' }}>
-                    {item.date}
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--color-text-muted)', letterSpacing: '0.03em' }}>
+                    {item.date[lang]}
                   </span>
                 </div>
 
                 {/* Desktop only — date column */}
-                <span className="hidden md:block" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--color-text-muted)', letterSpacing: '0.03em', paddingTop: '2px', lineHeight: 1.5 }}>
-                  {item.date}
+                <span className="hidden md:block" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--color-text-muted)', letterSpacing: '0.03em', paddingTop: '2px', lineHeight: 1.5 }}>
+                  {item.date[lang]}
                 </span>
 
                 {/* Title + org — always visible */}
                 <div>
                   <div style={{ fontFamily: 'var(--font-body)', color: 'var(--color-text)', fontWeight: 500, fontSize: '0.95rem', lineHeight: 1.4 }}>
-                    {item.title}
+                    {item.title[lang]}
                   </div>
-                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--color-text-muted)', letterSpacing: '0.04em', marginTop: '0.25rem' }}>
-                    {item.organization}
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--color-text-muted)', letterSpacing: '0.04em', marginTop: '0.25rem' }}>
+                    {item.organization[lang]}
                   </div>
                 </div>
 
                 {/* Desktop only — badge column */}
                 <span className="hidden md:inline-block" style={{
                   fontFamily: 'var(--font-mono)',
-                  fontSize: '0.65rem',
+                  fontSize: '0.75rem',
                   color: item.type === 'work' ? 'var(--color-accent-gold)' : 'var(--color-text-muted)',
                   border: `1px solid ${item.type === 'work' ? 'var(--color-accent-gold)' : 'var(--color-border)'}`,
                   borderRadius: '2px',
@@ -274,7 +161,7 @@ export default function Experience() {
                   letterSpacing: '0.06em',
                   whiteSpace: 'nowrap'
                 }}>
-                  {item.badge ?? (item.type === 'work' ? 'STAGE' : item.type === 'project' ? 'PROJET' : 'CERTIF')}
+                  {item.type === 'work' ? t('experience.badge_work') : item.type === 'project' ? t('experience.badge_project') : t('experience.badge_education')}
                 </span>
               </div>
             </motion.div>
@@ -286,12 +173,12 @@ export default function Experience() {
       <Modal
         isOpen={isModalOpen}
         onClose={handleCloseModal}
-        title={selected?.title || ''}
+        title={selected?.title[lang] || ''}
         illustration={selected?.illustration}
         skills={selected?.skills}
-        links={selected?.links}
+        links={selected?.links?.map(link => ({ ...link, label: link.label[lang] }))}
       >
-        {selected && renderDescription(selected.description)}
+        {selected && renderDescription(selected.description[lang])}
       </Modal>
     </section>
   );

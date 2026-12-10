@@ -27,6 +27,8 @@
     "profile_title": "Profil",
     "download_cv": "Télécharger le CV",
     "cv_updated": "CV mis à jour le 10/10/2025",
+    "quote": "« La data n'est pas juste des chiffres, c'est l'art de transformer l'information en impact positif. »",
+    "quote_author": "— Abdoul Ahad Mbacké Diouf",
     "phases": {
       "initial": "Formation initiale",
       "engineering": "Ingénierie Big Data"
@@ -72,7 +74,10 @@
     "filter_education": "Formation",
     "filter_freelance": "Freelance",
     "see_details": "Voir les détails",
-    "close": "Fermer"
+    "close": "Fermer",
+    "badge_work": "STAGE",
+    "badge_project": "PROJET",
+    "badge_education": "CERTIF"
   },
   "education": {
     "title": "Projets académiques"
@@ -99,11 +104,13 @@
     "subtitle": "Travaillons ensemble",
     "name": "Nom",
     "email": "Email",
+    "phone": "Téléphone",
+    "location_label": "Localisation",
     "message": "Message",
     "send": "Envoyer",
     "sending": "Envoi en cours...",
     "success": "Message envoyé avec succès.",
-    "error": "Erreur lors de l'envoi. Réessayez.",
+    "error": "L'envoi a échoué. Vérifiez votre connexion, puis réessayez — ou écrivez-moi à aad.mbacke691@gmail.com.",
     "location": "Saint-Etienne-Du-Rouvray, France",
     "see_map": "Voir sur Maps"
   },
@@ -112,10 +119,21 @@
     "subtitle": "Discutons-en. Je suis disponible pour des missions freelance en développement backend, infrastructure, Big Data et ingénierie des données.",
     "button": "Me contacter"
   },
+  "a11y": {
+    "toggle_language": "Changer de langue",
+    "toggle_menu": "Ouvrir ou fermer le menu",
+    "toggle_chatbot": "Ouvrir ou fermer l'assistant"
+  },
+  "scroll": {
+    "down": "Défiler vers le bas",
+    "up": "Remonter en haut"
+  },
   "chatbot": {
     "title": "Assistant",
     "subtitle": "En ligne",
     "placeholder": "Posez une question...",
+    "input_label": "Votre message",
+    "typing": "L'assistant écrit…",
     "greeting": "Bonjour ! Je suis l'assistant d'Abdoul Ahad. Comment puis-je vous aider ?",
     "fallback": "Je n'ai pas compris votre question. Vous pouvez me demander des informations sur la formation, l'expérience, les compétences ou les projets d'Abdoul Ahad."
   }

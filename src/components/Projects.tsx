@@ -8,7 +8,7 @@ const HASH_PREFIX = '#project-';
 
 const sectionLabel: React.CSSProperties = {
   fontFamily: 'var(--font-mono)',
-  fontSize: '0.7rem',
+  fontSize: '0.75rem',
   color: 'var(--color-text-muted)',
   letterSpacing: '0.08em',
   display: 'block',
@@ -162,12 +162,17 @@ export default function Projects() {
         {filterButtons.map(btn => (
           <button
             key={btn.key}
+            type="button"
             onClick={() => setFilter(btn.key)}
+            aria-pressed={filter === btn.key}
             style={{
               fontFamily: 'var(--font-mono)',
               fontSize: '0.75rem',
               letterSpacing: '0.05em',
               padding: '6px 14px',
+              minHeight: '44px',
+              display: 'inline-flex',
+              alignItems: 'center',
               border: `1px solid ${filter === btn.key ? 'var(--color-accent-gold)' : 'var(--color-border)'}`,
               borderRadius: '2px',
               background: 'transparent',
@@ -204,7 +209,7 @@ export default function Projects() {
                   </p>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.25rem' }}>
                     {project.stack.slice(0, 6).map(tech => (
-                      <span key={tech} style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--color-text-muted)', background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '2px', padding: '3px 8px', letterSpacing: '0.04em' }}>
+                      <span key={tech} style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--color-text-muted)', background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '2px', padding: '3px 8px', letterSpacing: '0.04em' }}>
                         {tech}
                       </span>
                     ))}
@@ -214,7 +219,7 @@ export default function Projects() {
                   </p>
                 </div>
                 {hasDetails(project) ? (
-                  <span className="project-row-cta" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', letterSpacing: '0.05em', color: 'var(--color-text-muted)', display: 'inline-flex', alignItems: 'center', gap: '4px', alignSelf: 'start', paddingTop: '0.35rem', transition: 'color 0.2s' }}>
+                  <span className="project-row-cta" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', letterSpacing: '0.05em', color: 'var(--color-text-muted)', display: 'inline-flex', alignItems: 'center', gap: '4px', alignSelf: 'start', paddingTop: '0.35rem', transition: 'color 0.2s' }}>
                     <span className="hidden md:inline">{t('projects.details.open')}</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </span>
@@ -235,19 +240,19 @@ export default function Projects() {
             const detailed = hasDetails(project);
             const content = (
               <>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.65rem', color: 'var(--color-text-muted)', letterSpacing: '0.03em', paddingTop: '2px', opacity: 0.7 }}>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--color-text-muted)', letterSpacing: '0.03em', paddingTop: '2px' }}>
                   {project.date}
                 </span>
                 <div>
                   <div className={detailed ? 'project-row-title' : undefined} style={{ fontFamily: 'var(--font-body)', color: 'var(--color-text)', fontWeight: 400, fontSize: '0.875rem', marginBottom: '0.2rem', transition: 'color 0.2s' }}>
                     {project.title}
                   </div>
-                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.65rem', color: 'var(--color-text-muted)', letterSpacing: '0.04em', marginBottom: '0.4rem', opacity: 0.8 }}>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--color-text-muted)', letterSpacing: '0.04em', marginBottom: '0.4rem' }}>
                     {project.organization}
                   </div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
                     {project.stack.slice(0, 6).map(tech => (
-                      <span key={tech} style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6rem', color: 'var(--color-text-muted)', border: '1px solid var(--color-border)', borderRadius: '2px', padding: '1px 6px', letterSpacing: '0.04em', opacity: 0.7 }}>
+                      <span key={tech} style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--color-text-muted)', border: '1px solid var(--color-border)', borderRadius: '2px', padding: '1px 6px', letterSpacing: '0.04em' }}>
                         {tech}
                       </span>
                     ))}

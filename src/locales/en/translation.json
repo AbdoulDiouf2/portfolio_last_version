@@ -27,6 +27,8 @@
     "profile_title": "Profile",
     "download_cv": "Download CV",
     "cv_updated": "CV last updated 10/10/2025",
+    "quote": "« Data isn't just numbers — it's the art of turning information into positive impact. »",
+    "quote_author": "— Abdoul Ahad Mbacké Diouf",
     "phases": {
       "initial": "Initial education",
       "engineering": "Big Data Engineering"
@@ -72,7 +74,10 @@
     "filter_education": "Education",
     "filter_freelance": "Freelance",
     "see_details": "See details",
-    "close": "Close"
+    "close": "Close",
+    "badge_work": "INTERNSHIP",
+    "badge_project": "PROJECT",
+    "badge_education": "CERTIFICATE"
   },
   "education": {
     "title": "Academic Projects"
@@ -99,11 +104,13 @@
     "subtitle": "Let's work together",
     "name": "Name",
     "email": "Email",
+    "phone": "Phone",
+    "location_label": "Location",
     "message": "Message",
     "send": "Send",
     "sending": "Sending...",
     "success": "Message sent successfully.",
-    "error": "Error sending message. Please try again.",
+    "error": "Sending failed. Check your connection and try again — or email me at aad.mbacke691@gmail.com.",
     "location": "Saint-Etienne-Du-Rouvray, France",
     "see_map": "View on Maps"
   },
@@ -112,10 +119,21 @@
     "subtitle": "Let's talk. I'm available for freelance missions in backend, infrastructure and web.",
     "button": "Get in touch"
   },
+  "a11y": {
+    "toggle_language": "Switch language",
+    "toggle_menu": "Open or close the menu",
+    "toggle_chatbot": "Open or close the assistant"
+  },
+  "scroll": {
+    "down": "Scroll down",
+    "up": "Back to top"
+  },
   "chatbot": {
     "title": "Assistant",
     "subtitle": "Online",
     "placeholder": "Ask a question...",
+    "input_label": "Your message",
+    "typing": "The assistant is typing…",
     "greeting": "Hello! I'm Abdoul Ahad's assistant. How can I help you?",
     "fallback": "I didn't understand your question. You can ask me about Abdoul Ahad's education, experience, skills or projects."
   }

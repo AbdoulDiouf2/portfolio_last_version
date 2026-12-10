@@ -111,7 +111,7 @@ export default function Hero() {
                 </div>
                 <div style={{
                   fontFamily: 'var(--font-mono)',
-                  fontSize: '0.7rem',
+                  fontSize: '0.75rem',
                   color: 'var(--color-text-muted)',
                   letterSpacing: '0.08em',
                   textTransform: 'uppercase',

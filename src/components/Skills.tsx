@@ -2,82 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 
-export interface Skill {
-  name: string;
-  level: number;
-}
-
-interface SkillCategory {
-  titleFr: string;
-  titleEn: string;
-  category: string;
-  skills: Skill[];
-}
-
-const skillCategories: SkillCategory[] = [
-  {
-    titleFr: "Langages de programmation",
-    titleEn: "Programming languages",
-    category: 'programming',
-    skills: [
-      { name: "Python", level: 4 },
-      { name: "SQL", level: 4 },
-      { name: "Java", level: 3 },
-      { name: "C", level: 3 },
-      { name: "JavaScript", level: 2 },
-      { name: "HTML/CSS", level: 2 },
-      { name: "C#", level: 2 },
-      { name: "R", level: 2 },
-    ]
-  },
-  {
-    titleFr: "BI & Data",
-    titleEn: "BI & Data",
-    category: 'data',
-    skills: [
-      { name: "Hadoop/HDFS", level: 4 },
-      { name: "Power BI", level: 4 },
-      { name: "SQL Developer", level: 4 },
-      { name: "MySQL, PL/SQL", level: 4 },
-      { name: "Looker Studio", level: 3 },
-      { name: "Talend", level: 2 },
-      { name: "NoSQL", level: 2 },
-      { name: "SPARK", level: 2 },
-      { name: "SAP BI 4", level: 2 },
-    ]
-  },
-  {
-    titleFr: "Développement & DevOps",
-    titleEn: "Development & DevOps",
-    category: 'devops',
-    skills: [
-      { name: "Docker", level: 4 },
-      { name: "Docker-Compose", level: 4 },
-      { name: "DockerHub", level: 4 },
-      { name: "GIT", level: 4 },
-      { name: "Trello (Kanban)", level: 4 },
-      { name: "Visual Studio Code", level: 4 },
-      { name: "MongoDB", level: 2 },
-      { name: "ArcGIS", level: 2 },
-      { name: "NEO4J", level: 2 },
-    ]
-  },
-  {
-    titleFr: "Autres outils",
-    titleEn: "Other tools",
-    category: 'tools',
-    skills: [
-      { name: "Jupyter Notebook", level: 4 },
-      { name: "Google Workspace", level: 4 },
-      { name: "Pack Microsoft", level: 4 },
-      { name: "Eclipse", level: 3 },
-      { name: "Streamlit", level: 2 },
-      { name: "Elastic Search", level: 2 },
-      { name: "Scala", level: 2 },
-      { name: "LLM", level: 2 },
-    ]
-  }
-];
+import { skillCategories } from '../data/profile';
 
 function levelLabel(level: number, t: (k: string) => string): string {
   switch (level) {
@@ -152,12 +77,17 @@ export default function Skills() {
         {filters.map(f => (
           <button
             key={f.name}
+            type="button"
             onClick={() => setActiveFilter(f.name)}
+            aria-pressed={activeFilter === f.name}
             style={{
               fontFamily: 'var(--font-mono)',
               fontSize: '0.75rem',
               letterSpacing: '0.05em',
               padding: '6px 14px',
+              minHeight: '44px',
+              display: 'inline-flex',
+              alignItems: 'center',
               border: `1px solid ${activeFilter === f.name ? 'var(--color-accent-gold)' : 'var(--color-border)'}`,
               borderRadius: '2px',
               background: activeFilter === f.name ? 'transparent' : 'transparent',
@@ -172,7 +102,7 @@ export default function Skills() {
       </div>
 
       {/* Skill grid */}
-      <div className={`grid grid-cols-1 ${activeFilter === 'all' ? 'md:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-2 max-w-2xl'} gap-6 mb-12`}>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
         <AnimatePresence mode="wait">
           {visible.map(cat => (
             <motion.div
@@ -207,7 +137,7 @@ export default function Skills() {
                       <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--color-text)', letterSpacing: '0.02em' }}>
                         {skill.name}
                       </span>
-                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.65rem', color: 'var(--color-text-muted)', letterSpacing: '0.04em' }}>
+                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--color-text-muted)', letterSpacing: '0.04em' }}>
                         {levelLabel(skill.level, t)}
                       </span>
                     </div>
@@ -233,7 +163,7 @@ export default function Skills() {
       <div style={{ borderTop: '1px solid var(--color-border)', paddingTop: '2rem' }}>
         <span style={{
           fontFamily: 'var(--font-mono)',
-          fontSize: '0.7rem',
+          fontSize: '0.75rem',
           color: 'var(--color-text-muted)',
           letterSpacing: '0.1em',
           textTransform: 'uppercase',
@@ -246,7 +176,7 @@ export default function Skills() {
           {(isEn ? qualitiesEn : qualities).map((q) => (
             <span key={q} style={{
               fontFamily: 'var(--font-mono)',
-              fontSize: '0.7rem',
+              fontSize: '0.75rem',
               color: 'var(--color-text-muted)',
               border: '1px solid var(--color-border)',
               borderRadius: '2px',

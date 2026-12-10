@@ -68,13 +68,13 @@ export default function Contact() {
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label htmlFor="name" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--color-text-muted)', letterSpacing: '0.08em', display: 'block', marginBottom: '0.4rem' }}>
+                <label htmlFor="name" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--color-text-muted)', letterSpacing: '0.08em', display: 'block', marginBottom: '0.4rem' }}>
                   {t('contact.name').toUpperCase()}
                 </label>
                 <input type="text" id="name" value={formData.name} onChange={handleChange} required className="input" />
               </div>
               <div>
-                <label htmlFor="email" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--color-text-muted)', letterSpacing: '0.08em', display: 'block', marginBottom: '0.4rem' }}>
+                <label htmlFor="email" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--color-text-muted)', letterSpacing: '0.08em', display: 'block', marginBottom: '0.4rem' }}>
                   {t('contact.email').toUpperCase()}
                 </label>
                 <input type="email" id="email" value={formData.email} onChange={handleChange} required className="input" />
@@ -82,7 +82,7 @@ export default function Contact() {
             </div>
 
             <div>
-              <label htmlFor="message" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--color-text-muted)', letterSpacing: '0.08em', display: 'block', marginBottom: '0.4rem' }}>
+              <label htmlFor="message" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--color-text-muted)', letterSpacing: '0.08em', display: 'block', marginBottom: '0.4rem' }}>
                 {t('contact.message').toUpperCase()}
               </label>
               <textarea id="message" value={formData.message} onChange={handleChange} required rows={6} className="input" style={{ resize: 'vertical' }} />
@@ -100,12 +100,12 @@ export default function Contact() {
             </div>
 
             {status === 'success' && (
-              <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--color-accent-gold)' }}>
+              <p role="status" aria-live="polite" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--color-accent-gold)' }}>
                 {t('contact.success')}
               </p>
             )}
             {status === 'error' && (
-              <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: '#e05a5a' }}>
+              <p role="alert" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: '#e05a5a' }}>
                 {t('contact.error')}
               </p>
             )}
@@ -115,10 +115,10 @@ export default function Contact() {
         {/* Info column */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
           <ContactRow icon={<Mail size={15} />} label="Email" value="aad.mbacke691@gmail.com" href="mailto:aad.mbacke691@gmail.com" />
-          <ContactRow icon={<Phone size={15} />} label="Téléphone" value="+33 7 49 05 18 79" href="tel:+33749051879" />
+          <ContactRow icon={<Phone size={15} />} label={t('contact.phone')} value="+33 7 49 05 18 79" href="tel:+33749051879" />
           <ContactRow
             icon={<MapPin size={15} />}
-            label="Localisation"
+            label={t('contact.location_label')}
             value="Gif-sur-Yvette, France"
           />
 
@@ -140,7 +140,9 @@ export default function Contact() {
                     color: 'var(--color-text-muted)',
                     transition: 'color 0.2s',
                     display: 'flex',
-                    padding: '8px',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    padding: '13px',
                     border: '1px solid var(--color-border)',
                     borderRadius: '4px'
                   }}
@@ -164,7 +166,7 @@ function ContactRow({ icon, label, value, href }: { icon: React.ReactNode; label
     <div>
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.3rem' }}>
         <span style={{ color: 'var(--color-text-muted)' }}>{icon}</span>
-        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--color-text-muted)', letterSpacing: '0.08em' }}>
+        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--color-text-muted)', letterSpacing: '0.08em' }}>
           {label.toUpperCase()}
         </span>
       </div>

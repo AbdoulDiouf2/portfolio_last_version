@@ -51,7 +51,10 @@ export default function Header() {
               fontSize: '1.25rem',
               fontWeight: 400,
               textDecoration: 'none',
-              letterSpacing: '0.05em'
+              letterSpacing: '0.05em',
+              display: 'inline-flex',
+              alignItems: 'center',
+              minHeight: '44px'
             }}
           >
             AAMD
@@ -90,9 +93,12 @@ export default function Header() {
                 fontFamily: 'var(--font-mono)',
                 fontSize: '0.75rem',
                 letterSpacing: '0.05em',
-                padding: '2px 0'
+                padding: '10px 6px',
+                minHeight: '44px',
+                display: 'inline-flex',
+                alignItems: 'center'
               }}
-              aria-label="Toggle language"
+              aria-label={t('a11y.toggle_language')}
             >
               <span style={{ color: lang === 'fr' ? 'var(--color-accent-gold)' : 'var(--color-text-muted)' }}>FR</span>
               <span style={{ color: 'var(--color-border)', margin: '0 4px' }}>/</span>
@@ -107,9 +113,9 @@ export default function Header() {
           {/* Mobile hamburger */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-text-muted)' }}
+            style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-text-muted)', width: '44px', height: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0 }}
             className="md:hidden"
-            aria-label="Toggle menu"
+            aria-label={t('a11y.toggle_menu')}
           >
             {isOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -131,7 +137,10 @@ export default function Header() {
                     fontFamily: 'var(--font-body)',
                     color: 'var(--color-text-muted)',
                     fontSize: '0.9rem',
-                    textDecoration: 'none'
+                    textDecoration: 'none',
+                    display: 'flex',
+                    alignItems: 'center',
+                    minHeight: '44px'
                   }}
                 >
                   {t(link.key)}
@@ -146,7 +155,10 @@ export default function Header() {
                     border: 'none',
                     cursor: 'pointer',
                     fontFamily: 'var(--font-mono)',
-                    fontSize: '0.75rem'
+                    fontSize: '0.75rem',
+                    minHeight: '44px',
+                    display: 'inline-flex',
+                    alignItems: 'center'
                   }}
                 >
                   <span style={{ color: lang === 'fr' ? 'var(--color-accent-gold)' : 'var(--color-text-muted)' }}>FR</span>
@@ -162,42 +174,55 @@ export default function Header() {
   );
 }
 
-const SocialLinks = () => (
-  <div className="flex items-center gap-4">
-    <a href="https://maadec.vercel.app/" target="_blank" rel="noopener noreferrer" title="MAADEC"
-      style={{ color: 'var(--color-text-muted)', transition: 'color 0.2s' }}
+const socialLinkStyle: React.CSSProperties = {
+  color: 'var(--color-text-muted)',
+  transition: 'color 0.2s',
+  display: 'inline-flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  width: '44px',
+  height: '44px',
+};
+
+const SocialLinks = () => {
+  const { t } = useTranslation();
+  return (
+  <div className="flex items-center gap-1">
+    <a href="https://maadec.vercel.app/" target="_blank" rel="noopener noreferrer" title="MAADEC" aria-label="MAADEC"
+      style={socialLinkStyle}
       onMouseEnter={e => (e.currentTarget.style.color = 'var(--color-accent-gold)')}
       onMouseLeave={e => (e.currentTarget.style.color = 'var(--color-text-muted)')}
     >
       <Briefcase size={18} />
     </a>
-    <a href="https://github.com/AbdoulDiouf2" target="_blank" rel="noopener noreferrer"
-      style={{ color: 'var(--color-text-muted)', transition: 'color 0.2s' }}
+    <a href="https://github.com/AbdoulDiouf2" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+      style={socialLinkStyle}
       onMouseEnter={e => (e.currentTarget.style.color = 'var(--color-text)')}
       onMouseLeave={e => (e.currentTarget.style.color = 'var(--color-text-muted)')}
     >
       <Github size={18} />
     </a>
-    <a href="https://www.linkedin.com/in/abdoul-ahad-mback%C3%A9-diouf-5b04b4213/" target="_blank" rel="noopener noreferrer"
-      style={{ color: 'var(--color-text-muted)', transition: 'color 0.2s' }}
+    <a href="https://www.linkedin.com/in/abdoul-ahad-mback%C3%A9-diouf-5b04b4213/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+      style={socialLinkStyle}
       onMouseEnter={e => (e.currentTarget.style.color = 'var(--color-text)')}
       onMouseLeave={e => (e.currentTarget.style.color = 'var(--color-text-muted)')}
     >
       <Linkedin size={18} />
     </a>
-    <a href="mailto:aad.mbacke691@gmail.com"
-      style={{ color: 'var(--color-text-muted)', transition: 'color 0.2s' }}
+    <a href="mailto:aad.mbacke691@gmail.com" aria-label="Email"
+      style={socialLinkStyle}
       onMouseEnter={e => (e.currentTarget.style.color = 'var(--color-text)')}
       onMouseLeave={e => (e.currentTarget.style.color = 'var(--color-text-muted)')}
     >
       <Mail size={18} />
     </a>
-    <a href="tel:+33749051879"
-      style={{ color: 'var(--color-text-muted)', transition: 'color 0.2s' }}
+    <a href="tel:+33749051879" aria-label={t('contact.phone')}
+      style={socialLinkStyle}
       onMouseEnter={e => (e.currentTarget.style.color = 'var(--color-text)')}
       onMouseLeave={e => (e.currentTarget.style.color = 'var(--color-text-muted)')}
     >
       <Phone size={18} />
     </a>
   </div>
-);
+  );
+};

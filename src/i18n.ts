@@ -16,4 +16,11 @@ i18n.use(initReactI18next).init({
   interpolation: { escapeValue: false }
 });
 
+// Keep the HTML language in sync so screen readers use the right voice.
+const syncDocumentLang = (lng: string) => {
+  document.documentElement.lang = lng.split('-')[0];
+};
+syncDocumentLang(i18n.language);
+i18n.on('languageChanged', syncDocumentLang);
+
 export default i18n;

@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react';
 import { ArrowUp, ArrowDown } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 
 export default function ScrollButton() {
+  const { t } = useTranslation();
   const [isAtTop, setIsAtTop] = useState(true);
   const [showButton, setShowButton] = useState(false);
   
@@ -51,12 +53,12 @@ export default function ScrollButton() {
   return (
     <motion.button
       initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: buttonOpacity * 0.5, y: buttonOpacity ? 0 : 20 }}
+      animate={{ opacity: buttonOpacity, y: buttonOpacity ? 0 : 20 }}
       transition={{ duration: 0.3 }}
       whileHover={{ scale: 1.1 }}
       whileTap={{ scale: 0.9 }}
       onClick={handleClick}
-      className="fixed right-6 z-40"
+      className="fixed left-6 md:left-auto md:right-6 z-40"
       style={{
         bottom: '5rem',
         pointerEvents: showButton ? 'auto' : 'none',
@@ -67,7 +69,7 @@ export default function ScrollButton() {
         color: 'var(--color-text-muted)',
         cursor: 'pointer'
       }}
-      aria-label={isAtTop ? "Défiler vers le bas" : "Remonter en haut"}
+      aria-label={isAtTop ? t('scroll.down') : t('scroll.up')}
     >
       {isAtTop ? <ArrowDown className="w-6 h-6" /> : <ArrowUp className="w-6 h-6" />}
     </motion.button>
