@@ -2,6 +2,7 @@ import React from 'react';
 import { Menu, X, Github, Linkedin, Mail, Phone, Briefcase, MessageCircle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import i18n from '../i18n';
+import { scrollBehavior } from '../lib/motion';
 
 export default function Header() {
   const [isOpen, setIsOpen] = React.useState(false);
@@ -22,7 +23,7 @@ export default function Header() {
     const el = document.getElementById(id);
     if (el) {
       if (isOpen) setIsOpen(false);
-      window.scrollTo({ top: el.offsetTop, behavior: 'smooth' });
+      window.scrollTo({ top: el.offsetTop, behavior: scrollBehavior() });
     }
   };
 

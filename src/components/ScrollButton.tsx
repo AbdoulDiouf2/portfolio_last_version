@@ -2,32 +2,36 @@ import { useState, useEffect } from 'react';
 import { ArrowUp, ArrowDown } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
+import { scrollBehavior } from '../lib/motion';
 
 export default function ScrollButton() {
   const { t } = useTranslation();
   const [isAtTop, setIsAtTop] = useState(true);
   const [showButton, setShowButton] = useState(false);
   
-  // Gestion de l'apparition du bouton en fonction du défilement
+  // Throttle the scroll handler to one layout read per animation frame.
   useEffect(() => {
-    const handleScroll = () => {
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
       const scrollY = window.scrollY;
-      const documentHeight = document.documentElement.scrollHeight;
-      const viewportHeight = window.innerHeight;
-      
-      // Montrer le bouton seulement si on n'est pas tout en haut ou tout en bas
-      setShowButton(scrollY > 100 || scrollY + viewportHeight < documentHeight - 10);
-      
-      // Déterminer si on est plus proche du haut ou du bas de la page
-      const scrollProgress = scrollY / (documentHeight - viewportHeight);
-      setIsAtTop(scrollProgress < 0.5);
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      setShowButton(scrollY > 100);
+      setIsAtTop(maxScroll > 0 ? scrollY < maxScroll / 2 : true);
     };
-    
-    // Ajout et nettoyage de l'écouteur d'événement
-    window.addEventListener('scroll', handleScroll);
-    handleScroll(); // Vérification initiale
-    
-    return () => window.removeEventListener('scroll', handleScroll);
+
+    const handleScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    update();
+
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
   
   // Fonction pour aller vers le haut ou le bas selon le contexte
@@ -36,13 +40,13 @@ export default function ScrollButton() {
       // Si on est dans la première moitié de la page, aller en bas
       window.scrollTo({
         top: document.documentElement.scrollHeight,
-        behavior: 'smooth'
+        behavior: scrollBehavior()
       });
     } else {
       // Si on est dans la seconde moitié de la page, aller en haut
       window.scrollTo({
         top: 0,
-        behavior: 'smooth'
+        behavior: scrollBehavior()
       });
     }
   };

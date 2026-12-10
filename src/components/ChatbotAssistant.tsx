@@ -3,6 +3,7 @@ import { MessageCircle, X, Send, Bot, User } from 'lucide-react';
 import { motion, AnimatePresence, useDragControls } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import i18n from '../i18n';
+import { scrollBehavior } from '../lib/motion';
 import { experiences, education, skillCategories, facts, type Lang } from '../data/profile';
 import { missions, type Localized } from '../data/projects';
 
@@ -154,7 +155,7 @@ export default function ChatbotAssistant() {
   }, [isOpen, messages.length, t]);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    messagesEndRef.current?.scrollIntoView({ behavior: scrollBehavior() });
   }, [messages]);
 
   // The mobile header opens the assistant instead of a floating button.

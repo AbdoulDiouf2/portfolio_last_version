@@ -93,7 +93,7 @@ export default function Skills() {
               background: activeFilter === f.name ? 'transparent' : 'transparent',
               color: activeFilter === f.name ? 'var(--color-accent-gold)' : 'var(--color-text-muted)',
               cursor: 'pointer',
-              transition: 'all 0.2s'
+              transition: 'border-color 0.2s, color 0.2s, background-color 0.2s'
             }}
           >
             {f.label}
