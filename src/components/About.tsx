@@ -195,15 +195,12 @@ export default function About() {
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
-    <div style={{
-      display: 'grid',
-      gridTemplateColumns: '10rem 1fr',
-      gap: '0 1rem',
+    <div className="about-row" style={{
       paddingBottom: '0.6rem',
       borderBottom: '1px solid var(--color-border)',
       marginBottom: '0.6rem'
     }}>
-      <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--color-text-muted)', letterSpacing: '0.04em', paddingTop: '1px' }}>
+      <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--color-text-muted)', letterSpacing: '0.04em' }}>
         {label}
       </span>
       <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.875rem', color: 'var(--color-text)' }}>

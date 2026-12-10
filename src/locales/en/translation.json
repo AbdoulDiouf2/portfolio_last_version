@@ -8,15 +8,19 @@
     "projects": "Projects",
     "contact": "Contact"
   },
+  "meta": {
+    "title": "Abdoul Ahad Mbacké Diouf — IT Consultant & Data Engineer",
+    "description": "Abdoul Ahad Mbacké Diouf's portfolio: IT consultant, MAADEC founder, data engineering, backend and cloud. Case studies and contact."
+  },
   "hero": {
     "index": "01 —",
     "accroche": "IT Consultant · MAADEC Founder · Data Engineering, Backend & Cloud",
     "cta": "See my projects",
-    "stats": [
-      { "value": "3", "label": "years of experience" },
-      { "value": "10+", "label": "projects completed" },
-      { "value": "2", "label": "countries" }
-    ]
+    "stats": {
+      "experiences": "experiences",
+      "projects": "documented projects",
+      "countries": "countries"
+    }
   },
   "about": {
     "title": "About",

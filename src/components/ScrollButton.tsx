@@ -58,7 +58,7 @@ export default function ScrollButton() {
       whileHover={{ scale: 1.1 }}
       whileTap={{ scale: 0.9 }}
       onClick={handleClick}
-      className="fixed left-6 md:left-auto md:right-6 z-40"
+      className="hidden md:flex fixed md:right-6 z-40"
       style={{
         bottom: '5rem',
         pointerEvents: showButton ? 'auto' : 'none',

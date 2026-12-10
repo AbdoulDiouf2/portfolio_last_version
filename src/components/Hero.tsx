@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
+import { missions } from '../data/projects';
+import { experiences } from '../data/profile';
 
 const containerVariants = {
   hidden: {},
@@ -15,6 +17,11 @@ const lineVariants = {
 
 export default function Hero() {
   const { t } = useTranslation();
+  const stats = [
+    { value: String(experiences.length), label: t('hero.stats.experiences') },
+    { value: String(missions.length), label: t('hero.stats.projects') },
+    { value: '2', label: t('hero.stats.countries') },
+  ];
 
   return (
     <section
@@ -97,7 +104,7 @@ export default function Hero() {
               borderTop: '1px solid var(--color-border)',
             }}
           >
-            {(t('hero.stats', { returnObjects: true }) as { value: string; label: string }[]).map((stat) => (
+            {stats.map((stat) => (
               <div key={stat.label}>
                 <div style={{
                   fontFamily: 'var(--font-display)',

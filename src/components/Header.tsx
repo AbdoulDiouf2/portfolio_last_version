@@ -1,5 +1,5 @@
 import React from 'react';
-import { Menu, X, Github, Linkedin, Mail, Phone, Briefcase } from 'lucide-react';
+import { Menu, X, Github, Linkedin, Mail, Phone, Briefcase, MessageCircle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import i18n from '../i18n';
 
@@ -61,8 +61,8 @@ export default function Header() {
           </a>
 
           {/* Desktop nav */}
-          <div className="hidden md:flex items-center gap-4 lg:gap-8">
-            <div className="flex gap-4 lg:gap-6">
+          <div className="hidden md:flex items-center gap-3 lg:gap-8">
+            <div className="flex gap-3 lg:gap-6">
               {navLinks.map((link) => (
                 <a
                   key={link.href}
@@ -105,25 +105,38 @@ export default function Header() {
               <span style={{ color: lang === 'en' ? 'var(--color-accent-gold)' : 'var(--color-text-muted)' }}>EN</span>
             </button>
 
-            <div className="hidden lg:flex">
+            <div className="hidden md:flex">
               <SocialLinks />
             </div>
           </div>
 
-          {/* Mobile hamburger */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-text-muted)', width: '44px', height: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0 }}
-            className="md:hidden"
-            aria-label={t('a11y.toggle_menu')}
-          >
-            {isOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
+          {/* Mobile actions: chat + menu. The group hides from md up. */}
+          <div className="flex items-center gap-1 md:hidden">
+            <button
+              id="mobile-chat-toggle"
+              onClick={() => window.dispatchEvent(new CustomEvent('portfolio:toggle-chatbot'))}
+              style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-text-muted)', width: '44px', height: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0 }}
+              aria-label={t('a11y.toggle_chatbot')}
+              aria-haspopup="dialog"
+            >
+              <MessageCircle size={22} />
+            </button>
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-text-muted)', width: '44px', height: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0 }}
+              aria-label={t('a11y.toggle_menu')}
+              aria-expanded={isOpen}
+              aria-controls="mobile-menu"
+            >
+              {isOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile menu */}
         {isOpen && (
           <div
+            id="mobile-menu"
             style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '4px' }}
             className="md:hidden mt-4 p-4"
           >
@@ -187,7 +200,7 @@ const socialLinkStyle: React.CSSProperties = {
 const SocialLinks = () => {
   const { t } = useTranslation();
   return (
-  <div className="flex items-center gap-1">
+  <div className="social-links flex items-center gap-1">
     <a href="https://maadec.vercel.app/" target="_blank" rel="noopener noreferrer" title="MAADEC" aria-label="MAADEC"
       style={socialLinkStyle}
       onMouseEnter={e => (e.currentTarget.style.color = 'var(--color-accent-gold)')}

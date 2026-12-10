@@ -112,9 +112,15 @@ export default function Modal({ isOpen, onClose, title, children, illustration, 
                 <button
                   ref={closeButtonRef}
                   onClick={onClose}
-                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-text-muted)', transition: 'color 0.2s', width: '44px', height: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0 }}
-                  onMouseEnter={e => (e.currentTarget.style.color = 'var(--color-text)')}
-                  onMouseLeave={e => (e.currentTarget.style.color = 'var(--color-text-muted)')}
+                  style={{ background: 'var(--color-bg)', border: '1px solid var(--color-border)', borderRadius: '4px', cursor: 'pointer', color: 'var(--color-text-muted)', transition: 'color 0.2s, border-color 0.2s', width: '44px', height: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0 }}
+                  onMouseEnter={e => {
+                    e.currentTarget.style.color = 'var(--color-text)';
+                    e.currentTarget.style.borderColor = 'var(--color-accent-gold)';
+                  }}
+                  onMouseLeave={e => {
+                    e.currentTarget.style.color = 'var(--color-text-muted)';
+                    e.currentTarget.style.borderColor = 'var(--color-border)';
+                  }}
                   aria-label={t('experience.close')}
                 >
                   <X className="w-5 h-5" />
@@ -122,11 +128,11 @@ export default function Modal({ isOpen, onClose, title, children, illustration, 
               </div>
 
               {illustration && (
-                <div style={{ padding: '1rem 2rem 0' }}>
+                <div style={{ padding: '1rem 2rem 0', display: 'flex', justifyContent: 'center' }}>
                   <img
                     src={illustration}
                     alt=""
-                    style={{ width: '100%', maxHeight: '14rem', objectFit: 'contain', background: 'var(--color-bg)', borderRadius: '2px', mixBlendMode: 'luminosity' }}
+                    style={{ maxHeight: '4.5rem', maxWidth: '12rem', objectFit: 'contain', background: '#fff', border: '1px solid var(--color-border)', borderRadius: '8px', padding: '0.5rem' }}
                   />
                 </div>
               )}

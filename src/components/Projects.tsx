@@ -86,12 +86,12 @@ function ProjectDetails({ project, isEn }: { project: CaseStudy; isEn: boolean }
 
 function MissionRow({ detailed, onOpen, children }: { detailed: boolean; onOpen: () => void; children: React.ReactNode }) {
   const style: React.CSSProperties = { padding: '2.5rem 0', display: 'grid', gridTemplateColumns: '4rem 1fr auto', gap: '0 2rem', width: '100%', textAlign: 'left' };
-  if (!detailed) return <article style={style}>{children}</article>;
+  if (!detailed) return <article className="project-article" style={style}>{children}</article>;
   return (
     <button
       type="button"
       onClick={onOpen}
-      className="project-row"
+      className="project-row project-article"
       aria-haspopup="dialog"
       style={{ ...style, background: 'none', border: 'none', cursor: 'pointer' }}
     >
@@ -204,15 +204,25 @@ export default function Projects() {
                   <p style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text-muted)', fontSize: '0.75rem', letterSpacing: '0.05em', marginBottom: '1rem' }}>
                     {isEn ? project.context.en : project.context.fr}
                   </p>
-                  <p style={{ fontFamily: 'var(--font-body)', color: 'var(--color-text)', fontSize: '0.95rem', lineHeight: 1.6, marginBottom: '1.25rem', maxWidth: '640px' }}>
+                  <p className="project-pitch" style={{ fontFamily: 'var(--font-body)', color: 'var(--color-text)', fontSize: '0.95rem', lineHeight: 1.6, marginBottom: '1.25rem', maxWidth: '640px' }}>
                     {isEn ? project.pitch.en : project.pitch.fr}
                   </p>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.25rem' }}>
+                  <div className="project-stack" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.25rem' }}>
                     {project.stack.slice(0, 6).map(tech => (
-                      <span key={tech} style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--color-text-muted)', background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '2px', padding: '3px 8px', letterSpacing: '0.04em' }}>
+                      <span key={tech} className="project-chip" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--color-text-muted)', background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: '2px', padding: '3px 8px', letterSpacing: '0.04em' }}>
                         {tech}
                       </span>
                     ))}
+                    {project.stack.length > 3 && (
+                      <span className="project-chip-more md:hidden" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--color-text-muted)', border: '1px solid var(--color-border)', borderRadius: '2px', padding: '3px 8px', letterSpacing: '0.04em' }}>
+                        +{project.stack.length - 3}
+                      </span>
+                    )}
+                    {project.stack.length > 6 && (
+                      <span className="project-chip-more-desktop hidden md:inline-block" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--color-text-muted)', border: '1px solid var(--color-border)', borderRadius: '2px', padding: '3px 8px', letterSpacing: '0.04em' }}>
+                        +{project.stack.length - 6}
+                      </span>
+                    )}
                   </div>
                   <p style={{ fontFamily: 'var(--font-body)', color: 'var(--color-text-muted)', fontSize: '0.875rem' }}>
                     → {isEn ? project.status.en : project.status.fr}

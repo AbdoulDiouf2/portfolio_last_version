@@ -16,11 +16,14 @@ i18n.use(initReactI18next).init({
   interpolation: { escapeValue: false }
 });
 
-// Keep the HTML language in sync so screen readers use the right voice.
-const syncDocumentLang = (lng: string) => {
+// Keep the HTML language, title and description in sync with the active language.
+const syncDocumentMeta = (lng: string) => {
   document.documentElement.lang = lng.split('-')[0];
+  document.title = i18n.t('meta.title');
+  const description = document.querySelector('meta[name="description"]');
+  if (description) description.setAttribute('content', i18n.t('meta.description'));
 };
-syncDocumentLang(i18n.language);
-i18n.on('languageChanged', syncDocumentLang);
+syncDocumentMeta(i18n.language);
+i18n.on('languageChanged', syncDocumentMeta);
 
 export default i18n;

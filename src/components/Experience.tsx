@@ -2,6 +2,7 @@ import React, { useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Modal from './Modal';
 import { useTranslation } from 'react-i18next';
+import { ArrowUpRight } from 'lucide-react';
 import { experiences, type Lang } from '../data/profile';
 
 export default function Experience() {
@@ -103,7 +104,7 @@ export default function Experience() {
                 aria-haspopup="dialog"
                 className="flex flex-col md:grid md:items-start"
                 style={{
-                  gridTemplateColumns: '8rem 1fr auto',
+                  gridTemplateColumns: '10rem 1fr auto',
                   gap: '0 1.5rem',
                   padding: '1.5rem 0',
                   width: '100%',
@@ -133,10 +134,11 @@ export default function Experience() {
                   <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--color-text-muted)', letterSpacing: '0.03em' }}>
                     {item.date[lang]}
                   </span>
+                  <ArrowUpRight size={15} aria-hidden="true" style={{ marginLeft: 'auto', color: 'var(--color-text-muted)' }} />
                 </div>
 
                 {/* Desktop only — date column */}
-                <span className="hidden md:block" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--color-text-muted)', letterSpacing: '0.03em', paddingTop: '2px', lineHeight: 1.5 }}>
+                <span className="hidden md:block" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--color-text-muted)', letterSpacing: '0.03em', paddingTop: '2px', lineHeight: 1.5, whiteSpace: 'nowrap' }}>
                   {item.date[lang]}
                 </span>
 
@@ -151,17 +153,20 @@ export default function Experience() {
                 </div>
 
                 {/* Desktop only — badge column */}
-                <span className="hidden md:inline-block" style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.75rem',
-                  color: item.type === 'work' ? 'var(--color-accent-gold)' : 'var(--color-text-muted)',
-                  border: `1px solid ${item.type === 'work' ? 'var(--color-accent-gold)' : 'var(--color-border)'}`,
-                  borderRadius: '2px',
-                  padding: '2px 7px',
-                  letterSpacing: '0.06em',
-                  whiteSpace: 'nowrap'
-                }}>
-                  {item.type === 'work' ? t('experience.badge_work') : item.type === 'project' ? t('experience.badge_project') : t('experience.badge_education')}
+                <span className="hidden md:inline-flex" style={{ alignItems: 'center', gap: '0.5rem' }}>
+                  <span style={{
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: '0.75rem',
+                    color: item.type === 'work' ? 'var(--color-accent-gold)' : 'var(--color-text-muted)',
+                    border: `1px solid ${item.type === 'work' ? 'var(--color-accent-gold)' : 'var(--color-border)'}`,
+                    borderRadius: '2px',
+                    padding: '2px 7px',
+                    letterSpacing: '0.06em',
+                    whiteSpace: 'nowrap'
+                  }}>
+                    {item.type === 'work' ? t('experience.badge_work') : item.type === 'project' ? t('experience.badge_project') : t('experience.badge_education')}
+                  </span>
+                  <ArrowUpRight size={15} aria-hidden="true" style={{ color: 'var(--color-text-muted)' }} />
                 </span>
               </div>
             </motion.div>

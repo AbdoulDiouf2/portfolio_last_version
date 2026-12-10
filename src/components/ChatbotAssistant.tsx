@@ -1,6 +1,6 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import { MessageCircle, X, Send, Bot, User } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useDragControls } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import i18n from '../i18n';
 import { experiences, education, skillCategories, facts, type Lang } from '../data/profile';
@@ -58,10 +58,34 @@ function generateResponse(question: string, t: (key: string) => string): string 
     return (lang === 'en' ? 'At Dalkia EN:\n\n' : 'Chez Dalkia EN :\n\n') + experiences[1].description[lang].join('\n');
   }
 
+  // A project named in the question gets its detail; otherwise a compact list.
+  const compact = l.replace(/[\s-]+/g, '');
+  const namedProject = missions.find(project => {
+    const id = project.id.toLowerCase().replace(/[\s-]+/g, '');
+    const shortTitle = project.title.toLowerCase().split(/\s+[—–-]\s+/)[0].replace(/[\s-]+/g, '');
+    return compact.length >= 3 && (id.startsWith(compact) || shortTitle.startsWith(compact) || compact.includes(id));
+  });
+  if (namedProject) {
+    return [
+      namedProject.title,
+      '',
+      say(namedProject.context),
+      '',
+      say(namedProject.pitch),
+      '',
+      namedProject.stack.join(' · '),
+      '',
+      '→ ' + say(namedProject.status),
+    ].join('\n');
+  }
+
   if (/projet|project|toppal|cockpit|jamora|job ?tracker|jangàt|maad|touba|cps/.test(l)) {
-    const lines = missions.map(project =>
-      `${project.number} — ${project.title} : ${say(project.pitch)} (${project.stack.join(', ')}) — ${say(project.status)}`);
-    return (lang === 'en' ? 'Projects:\n\n' : 'Projets :\n\n') + lines.join('\n');
+    const lines = missions.map(project => `${project.number} — ${project.title}`);
+    const intro = lang === 'en' ? `Projects (${missions.length}):\n\n` : `Projets (${missions.length}) :\n\n`;
+    const outro = lang === 'en'
+      ? '\n\nTell me which one interests you (for example “TOPPAL”) for the full case study.'
+      : '\n\nDites-moi lequel vous intéresse (par exemple « TOPPAL ») pour la fiche détaillée.';
+    return intro + lines.join('\n') + outro;
   }
 
   if (/compétence|technique|technologie|outil|langage|stack|skill|tech|technology|tool|language/.test(l)) {
@@ -94,10 +118,34 @@ export default function ChatbotAssistant() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputValue, setInputValue] = useState('');
   const [isTyping, setIsTyping] = useState(false);
+  const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 767px)').matches);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const dragControls = useDragControls();
   const { t } = useTranslation();
+
+  const focusChatTrigger = useCallback(() => {
+    const mobileTrigger = document.getElementById('mobile-chat-toggle');
+    if (toggleRef.current && toggleRef.current.offsetParent !== null) toggleRef.current.focus();
+    else mobileTrigger?.focus();
+  }, []);
+
+  useEffect(() => {
+    const query = window.matchMedia('(max-width: 767px)');
+    const onChange = () => setIsMobile(query.matches);
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
+  }, []);
+
+  useEffect(() => {
+    if (!isMobile || !isOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isMobile, isOpen]);
 
   useEffect(() => {
     if (isOpen && messages.length === 0) {
@@ -109,13 +157,20 @@ export default function ChatbotAssistant() {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
 
+  // The mobile header opens the assistant instead of a floating button.
+  useEffect(() => {
+    const toggleFromHeader = () => setIsOpen(open => !open);
+    window.addEventListener('portfolio:toggle-chatbot', toggleFromHeader);
+    return () => window.removeEventListener('portfolio:toggle-chatbot', toggleFromHeader);
+  }, []);
+
   useEffect(() => {
     if (!isOpen) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setIsOpen(false);
-        toggleRef.current?.focus();
+        focusChatTrigger();
       }
     };
     document.addEventListener('keydown', handleKeyDown);
@@ -125,7 +180,7 @@ export default function ChatbotAssistant() {
       window.clearTimeout(focusId);
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen]);
+  }, [isOpen, focusChatTrigger]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -165,6 +220,7 @@ export default function ChatbotAssistant() {
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}
         aria-controls="chatbot-panel"
+        className="hidden md:flex items-center justify-center"
         style={{
           position: 'fixed',
           right: '1.5rem',
@@ -175,9 +231,6 @@ export default function ChatbotAssistant() {
           borderRadius: '4px',
           width: '46px',
           height: '46px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
           padding: 0,
           color: 'var(--color-text-muted)',
           cursor: 'pointer',
@@ -198,34 +251,72 @@ export default function ChatbotAssistant() {
         {isOpen ? <X size={18} /> : <MessageCircle size={18} />}
       </motion.button>
 
-      {/* Chat window */}
+      {/* Chat window: floating panel on desktop, bottom sheet on mobile */}
       <AnimatePresence>
+        {isOpen && isMobile && (
+          <motion.div
+            key="chat-scrim"
+            className="chat-scrim"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => {
+              setIsOpen(false);
+              focusChatTrigger();
+            }}
+            aria-hidden="true"
+          />
+        )}
         {isOpen && (
           <motion.div
+            key="chat-panel"
             id="chatbot-panel"
             role="dialog"
             aria-label={t('chatbot.title')}
-            initial={{ opacity: 0, y: 12, scale: 0.97 }}
+            initial={isMobile ? { y: '100%' } : { opacity: 0, y: 12, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 12, scale: 0.97 }}
-            transition={{ duration: 0.18 }}
+            exit={isMobile ? { y: '100%' } : { opacity: 0, y: 12, scale: 0.97 }}
+            transition={{ duration: isMobile ? 0.3 : 0.18, ease: 'easeOut' }}
+            drag={isMobile ? 'y' : false}
+            dragControls={dragControls}
+            dragListener={false}
+            dragConstraints={{ top: 0, bottom: 0 }}
+            dragElastic={{ top: 0, bottom: 0.35 }}
+            onDragEnd={(_, info) => {
+              if (info.offset.y > 120) {
+                setIsOpen(false);
+                focusChatTrigger();
+              }
+            }}
             style={{
               position: 'fixed',
-              right: '1.5rem',
-              bottom: '5.5rem',
-              width: '360px',
-              maxWidth: 'calc(100vw - 3rem)',
-              height: 'min(480px, calc(100vh - 6.5rem))',
-              maxHeight: 'calc(100vh - 6.5rem)',
+              right: isMobile ? 0 : '1.5rem',
+              bottom: isMobile ? 0 : '5.5rem',
+              width: isMobile ? '100%' : '360px',
+              maxWidth: isMobile ? '100%' : 'calc(100vw - 3rem)',
+              height: isMobile ? 'min(85dvh, 680px)' : 'min(480px, calc(100vh - 6.5rem))',
+              maxHeight: isMobile ? '85dvh' : 'calc(100vh - 6.5rem)',
               background: 'var(--color-surface)',
               border: '1px solid var(--color-border)',
-              borderRadius: '4px',
+              borderBottom: isMobile ? 'none' : '1px solid var(--color-border)',
+              borderRadius: isMobile ? '16px 16px 0 0' : '4px',
+              boxShadow: isMobile ? '0 -12px 40px rgba(0, 0, 0, 0.45)' : undefined,
               display: 'flex',
               flexDirection: 'column',
               overflow: 'hidden',
               zIndex: 9999
             }}
           >
+            {isMobile && (
+              <div
+                aria-hidden="true"
+                onPointerDown={(event) => dragControls.start(event)}
+                style={{ padding: '0.5rem 0 0.25rem', display: 'flex', justifyContent: 'center', flexShrink: 0, cursor: 'grab', touchAction: 'none' }}
+              >
+                <div style={{ width: '36px', height: '4px', borderRadius: '2px', background: 'var(--color-border)' }} />
+              </div>
+            )}
             {/* Header */}
             <div style={{
               display: 'flex',
@@ -249,7 +340,7 @@ export default function ChatbotAssistant() {
               <button
                 onClick={() => {
                   setIsOpen(false);
-                  toggleRef.current?.focus();
+                  focusChatTrigger();
                 }}
                 aria-label={t('experience.close')}
                 style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--color-text-muted)', transition: 'color 0.2s', width: '44px', height: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0 }}
@@ -354,9 +445,9 @@ export default function ChatbotAssistant() {
                   justifyContent: 'center',
                   padding: 0,
                   color: 'var(--color-text-muted)',
-                  cursor: 'pointer',
-                  transition: 'border-color 0.2s, color 0.2s',
-                  opacity: isTyping ? 0.5 : 1
+                  cursor: isTyping || !inputValue.trim() ? 'not-allowed' : 'pointer',
+                  transition: 'border-color 0.2s, color 0.2s, opacity 0.2s',
+                  opacity: isTyping || !inputValue.trim() ? 0.4 : 1
                 }}
                 onMouseEnter={e => {
                   (e.currentTarget as HTMLButtonElement).style.borderColor = 'var(--color-accent-gold)';
