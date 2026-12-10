@@ -146,9 +146,11 @@ export default function Skills() {
                       <div style={{
                         height: '2px',
                         borderRadius: '1px',
-                        width: `${skill.level * 20}%`,
+                        width: '100%',
+                        transform: `scaleX(${skill.level * 0.2})`,
+                        transformOrigin: 'left',
                         background: levelColor(skill.level),
-                        transition: 'width 0.4s ease'
+                        transition: 'transform 0.4s ease'
                       }} />
                     </div>
                   </li>
