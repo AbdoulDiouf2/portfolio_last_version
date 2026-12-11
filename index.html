@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/Images/portfolio-outline-symbol-svgrepo-com.svg" />
@@ -18,6 +18,19 @@
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Abdoul Ahad Mbacké Diouf — Consultant IT & Data Engineer" />
     <meta name="twitter:description" content="Consultant IT, fondateur de MAADEC. Data engineering, backend et cloud." />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var theme = saved === 'light' || saved === 'dark'
+            ? saved
+            : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+          document.documentElement.dataset.theme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#F7F4EC' : '#090D1A');
+        } catch (e) {}
+      })();
+    </script>
     <script defer data-domain="abdouldiouf2.github.io" src="https://plausible.io/js/script.file-downloads.outbound-links.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

@@ -6,7 +6,7 @@ export default function CTABanner() {
   return (
     <section
       style={{
-        background: 'var(--color-surface)',
+        background: 'var(--color-section-surface)',
         borderTop: '1px solid var(--color-border)',
         borderBottom: '1px solid var(--color-border)',
         padding: '5rem 1.5rem',
@@ -52,7 +52,7 @@ export default function CTABanner() {
         }}
         onMouseEnter={e => {
           (e.currentTarget as HTMLAnchorElement).style.background = 'var(--color-accent-gold)';
-          (e.currentTarget as HTMLAnchorElement).style.color = '#090D1A';
+          (e.currentTarget as HTMLAnchorElement).style.color = 'var(--color-on-accent)';
         }}
         onMouseLeave={e => {
           (e.currentTarget as HTMLAnchorElement).style.background = 'transparent';

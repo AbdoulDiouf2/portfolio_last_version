@@ -91,7 +91,7 @@ export default function Modal({ isOpen, onClose, title, children, illustration, 
           <div className="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:p-0">
             <div
               className="fixed inset-0"
-              style={{ background: 'rgba(9,13,26,0.8)' }}
+              style={{ background: 'var(--color-overlay)' }}
               onClick={onClose}
               aria-hidden="true"
             />
@@ -132,7 +132,7 @@ export default function Modal({ isOpen, onClose, title, children, illustration, 
                   <img
                     src={illustration}
                     alt=""
-                    style={{ maxHeight: '4.5rem', maxWidth: '12rem', objectFit: 'contain', background: '#fff', border: '1px solid var(--color-border)', borderRadius: '8px', padding: '0.5rem' }}
+                    style={{ maxHeight: '4.5rem', maxWidth: '12rem', objectFit: 'contain', background: 'var(--color-logo-plate)', border: '1px solid var(--color-border)', borderRadius: '8px', padding: '0.5rem' }}
                   />
                 </div>
               )}

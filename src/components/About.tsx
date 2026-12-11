@@ -15,7 +15,7 @@ export default function About() {
   return (
     <section
       id="about"
-      style={{ background: 'var(--color-bg)', borderTop: '1px solid var(--color-border)' }}
+      style={{ background: 'transparent', borderTop: '1px solid var(--color-border)' }}
       className="py-24 px-6 md:px-16 lg:px-24"
     >
       {/* Section header */}
@@ -71,8 +71,8 @@ export default function About() {
 
           {/* CV download */}
           <a
-            href="/Documents/CV_AAMD_CDI.pdf"
-            download="CV_AbdoulAhadMbackeDiouf.pdf"
+            href="/Documents/CV_Abdoul_Ahad_Data.pdf"
+            download="CV_Abdoul_Ahad_Data.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="btn-ghost"

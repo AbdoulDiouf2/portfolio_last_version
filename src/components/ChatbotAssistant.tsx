@@ -372,12 +372,12 @@ export default function ChatbotAssistant() {
                     background: msg.sender === 'user' ? 'var(--color-accent-blue)' : 'var(--color-surface)',
                     border: `1px solid ${msg.sender === 'user' ? 'transparent' : 'var(--color-border)'}`,
                     borderRadius: '4px',
-                    color: 'var(--color-text)'
+                    color: msg.sender === 'user' ? 'var(--color-on-blue)' : 'var(--color-text)'
                   }}>
                     {msg.sender === 'bot' ? renderText(msg.text) : (
                       <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem' }}>{msg.text}</span>
                     )}
-                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--color-text-muted)', marginTop: '0.3rem', textAlign: 'right' }}>
+                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: msg.sender === 'user' ? 'rgba(255, 255, 255, 0.75)' : 'var(--color-text-muted)', marginTop: '0.3rem', textAlign: 'right' }}>
                       {msg.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                     </div>
                   </div>

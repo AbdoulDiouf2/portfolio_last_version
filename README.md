@@ -25,7 +25,7 @@ Le site est accessible à l'adresse suivante : [https://aamd-portfolio.vercel.ap
 ## 📋 Fonctionnalités
 
 - Design responsive s'adaptant à tous les appareils
-- Mode sombre/clair avec conservation des préférences
+- Mode sombre/clair avec conservation des préférences et respect du réglage système
 - Animations fluides pour une navigation agréable
 - Visualisations et arrière-plans 3D interactifs :
   - Arrière-plan 3D avec particules réactives dans la section d'accueil

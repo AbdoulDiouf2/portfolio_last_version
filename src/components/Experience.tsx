@@ -67,7 +67,7 @@ export default function Experience() {
   return (
     <section
       id="experience"
-      style={{ background: 'var(--color-surface)', borderTop: '1px solid var(--color-border)' }}
+      style={{ background: 'var(--color-section-surface)', borderTop: '1px solid var(--color-border)' }}
       className="py-24 px-6 md:px-16 lg:px-24"
     >
       {/* Header */}
@@ -114,7 +114,7 @@ export default function Experience() {
                   cursor: 'pointer',
                   transition: 'background 0.15s'
                 }}
-                onMouseEnter={e => (e.currentTarget.style.background = 'rgba(201,153,58,0.03)')}
+                onMouseEnter={e => (e.currentTarget.style.background = 'var(--color-hover)')}
                 onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
               >
                 {/* Mobile only — badge + date inline */}

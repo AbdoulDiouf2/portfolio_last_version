@@ -144,7 +144,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      style={{ background: 'var(--color-bg)', borderTop: '1px solid var(--color-border)' }}
+      style={{ background: 'transparent', borderTop: '1px solid var(--color-border)' }}
       className="py-24 px-6 md:px-16 lg:px-24"
     >
       {/* Header */}
@@ -281,7 +281,7 @@ export default function Projects() {
               gap: '0 1.5rem',
               alignItems: 'start',
               padding: '1rem 0',
-              borderBottom: '1px solid rgba(28,37,64,0.6)',
+              borderBottom: '1px solid var(--color-grid)',
               width: '100%',
               textAlign: 'left',
             };

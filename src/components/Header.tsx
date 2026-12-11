@@ -3,6 +3,7 @@ import { Menu, X, Github, Linkedin, Mail, Phone, Briefcase, MessageCircle } from
 import { useTranslation } from 'react-i18next';
 import i18n from '../i18n';
 import { scrollBehavior } from '../lib/motion';
+import ThemeToggle from './ThemeToggle';
 
 export default function Header() {
   const [isOpen, setIsOpen] = React.useState(false);
@@ -102,9 +103,11 @@ export default function Header() {
               aria-label={t('a11y.toggle_language')}
             >
               <span style={{ color: lang === 'fr' ? 'var(--color-accent-gold)' : 'var(--color-text-muted)' }}>FR</span>
-              <span style={{ color: 'var(--color-border)', margin: '0 4px' }}>/</span>
+              <span aria-hidden="true" style={{ color: 'var(--color-text-muted)', margin: '0 4px' }}>/</span>
               <span style={{ color: lang === 'en' ? 'var(--color-accent-gold)' : 'var(--color-text-muted)' }}>EN</span>
             </button>
+
+            <ThemeToggle />
 
             <div className="hidden md:flex">
               <SocialLinks />
@@ -113,6 +116,7 @@ export default function Header() {
 
           {/* Mobile actions: chat + menu. The group hides from md up. */}
           <div className="flex items-center gap-1 md:hidden">
+            <ThemeToggle />
             <button
               id="mobile-chat-toggle"
               onClick={() => window.dispatchEvent(new CustomEvent('portfolio:toggle-chatbot'))}
@@ -176,7 +180,7 @@ export default function Header() {
                   }}
                 >
                   <span style={{ color: lang === 'fr' ? 'var(--color-accent-gold)' : 'var(--color-text-muted)' }}>FR</span>
-                  <span style={{ color: 'var(--color-border)', margin: '0 4px' }}>/</span>
+                  <span aria-hidden="true" style={{ color: 'var(--color-text-muted)', margin: '0 4px' }}>/</span>
                   <span style={{ color: lang === 'en' ? 'var(--color-accent-gold)' : 'var(--color-text-muted)' }}>EN</span>
                 </button>
               </div>

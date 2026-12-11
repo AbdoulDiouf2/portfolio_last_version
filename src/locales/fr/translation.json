@@ -12,10 +12,16 @@
     "title": "Abdoul Ahad Mbacké Diouf — Consultant IT & Data Engineer",
     "description": "Portfolio d'Abdoul Ahad Mbacké Diouf : consultant IT, fondateur de MAADEC, data engineering, backend et cloud. Études de cas et contact."
   },
+  "footer": {
+    "copyright": "© {{year}} Abdoul Ahad Mbacké Diouf",
+    "back_to_top": "Retour en haut"
+  },
   "hero": {
     "index": "01 —",
-    "accroche": "Consultant IT · Fondateur MAADEC · Data Engineering, Backend & Cloud",
+    "role": "Consultant IT · Fondateur MAADEC",
+    "focus": "Data Engineering · Backend & Cloud",
     "cta": "Voir mes projets",
+    "cv": "Télécharger mon CV",
     "stats": {
       "experiences": "expériences",
       "projects": "projets documentés",
@@ -126,7 +132,9 @@
   "a11y": {
     "toggle_language": "Changer de langue",
     "toggle_menu": "Ouvrir ou fermer le menu",
-    "toggle_chatbot": "Ouvrir ou fermer l'assistant"
+    "toggle_chatbot": "Ouvrir ou fermer l'assistant",
+    "light_mode": "Activer le mode clair",
+    "dark_mode": "Activer le mode sombre"
   },
   "scroll": {
     "down": "Défiler vers le bas",

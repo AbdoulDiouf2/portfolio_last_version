@@ -7,6 +7,7 @@ import Experience from './components/Experience';
 import Projects from './components/Projects';
 import CTABanner from './components/CTABanner';
 import Contact from './components/Contact';
+import Footer from './components/Footer';
 import ScrollButton from './components/ScrollButton';
 import ChatbotAssistant from './components/ChatbotAssistant';
 import ReactGA from 'react-ga4';
@@ -29,7 +30,10 @@ function App() {
   }, []);
 
   return (
-    <div style={{ background: 'var(--color-bg)', minHeight: '100vh' }}>
+    <div style={{ background: 'var(--color-bg)', minHeight: '100vh', position: 'relative' }}>
+      <div className="page-backdrop" aria-hidden="true">
+        <div className="page-grid" />
+      </div>
       <Header />
       <Hero />
       <About />
@@ -38,6 +42,7 @@ function App() {
       <Projects />
       <CTABanner />
       <Contact />
+      <Footer />
       <ScrollButton />
       <ChatbotAssistant />
     </div>

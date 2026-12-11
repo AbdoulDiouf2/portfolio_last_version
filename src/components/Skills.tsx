@@ -42,7 +42,7 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      style={{ background: 'var(--color-surface)', borderTop: '1px solid var(--color-border)' }}
+      style={{ background: 'var(--color-section-surface)', borderTop: '1px solid var(--color-border)' }}
       className="py-24 px-6 md:px-16 lg:px-24"
     >
       {/* Header */}

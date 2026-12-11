@@ -32,7 +32,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      style={{ background: 'var(--color-bg)', borderTop: '1px solid var(--color-border)' }}
+      style={{ background: 'transparent', borderTop: '1px solid var(--color-border)' }}
       className="py-24 px-6 md:px-16 lg:px-24"
     >
       {/* Header */}
@@ -105,7 +105,7 @@ export default function Contact() {
               </p>
             )}
             {status === 'error' && (
-              <p role="alert" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: '#e05a5a' }}>
+              <p role="alert" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--color-danger)' }}>
                 {t('contact.error')}
               </p>
             )}
